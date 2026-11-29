@@ -85,6 +85,16 @@ github:
                     && has(event.transition.comment.command)
                     && event.transition.comment.command == "/fs-retro"
                     && event.actor.kind == "human"
+                # This repository hides low-severity review findings
+                # (fullsend-ai/fullsend#6822). The harness: block layers on the
+                # agent's current harness with no pinned base (ADR 0162).
+                - name: review
+                  harness:
+                    env:
+                      runner:
+                        REVIEW_FINDING_SEVERITY_THRESHOLD: medium
+                      sandbox:
+                        REVIEW_FINDING_SEVERITY_THRESHOLD: medium
             allowed_remote_resources:
                 - https://raw.githubusercontent.com/redhat-community-ai-tools/qualityflow-fullsend/
         - name: fullsend-ai/agents
