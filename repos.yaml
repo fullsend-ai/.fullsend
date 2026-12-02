@@ -262,3 +262,12 @@ github:
             inference:
               project: it-gcp-konflux-prod-fullsend
               wif_provider: projects/155031062349/locations/global/workloadIdentityPools/fullsend-inference/providers/gh-fullsend-ai-codecov-timescale
+        # --- jira-gateway: Jira Cloud gateway for CI runs, created 2026-12-02.
+        # Fleet defaults; repo-scoped WIF provider provisioned via `fullsend
+        # inference provision fullsend-ai/jira-gateway --project
+        # it-gcp-konflux-prod-fullsend`. ---
+        - name: fullsend-ai/jira-gateway
+          config:
+            inference:
+              project: it-gcp-konflux-prod-fullsend
+              wif_provider: projects/155031062349/locations/global/workloadIdentityPools/fullsend-inference/providers/gh-fullsend-ai-jira-gateway
