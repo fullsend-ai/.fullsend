@@ -177,19 +177,29 @@ github:
                 - source: test-plan/test-plan-dry-run.yaml
         - name: fullsend-ai/mlflow-assessments
           config:
-            roles: [coder]
+            roles: [triage, coder, review, fix, retro]
             agents:
                 - name: code
                   enabled: true
                   model: opus
                 - name: fix
-                  enabled: false
+                  enabled: true
+                  model: sonnet
                 - name: prioritize
                   enabled: false
                 - name: review
-                  enabled: false
+                  enabled: true
+                  model: sonnet
+                # Retro runs only on a human's /fs-retro comment; closing or
+                # merging a pull request does not start one (fleet default
+                # keeps retro off, see defaults.config above).
                 - name: retro
-                  enabled: false
+                  enabled: true
+                  trigger: >-
+                    event.transition.kind == "comment_added"
+                    && has(event.transition.comment.command)
+                    && event.transition.comment.command == "/fs-retro"
+                    && event.actor.kind == "human"
                 - name: triage
                   enabled: true
                   model: sonnet
