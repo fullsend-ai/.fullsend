@@ -306,3 +306,23 @@ github:
             inference:
               project: it-gcp-konflux-prod-fullsend
               wif_provider: projects/155031062349/locations/global/workloadIdentityPools/fullsend-inference/providers/gh-fullsend-ai-pi-vulnerability
+        # --- scribe: runs the Scribe agent on a schedule from its own
+        # scribe.yml workflow, which is not managed here. Fleet defaults plus
+        # the Scribe harness, pinned to a fullsend-ai/agents commit and its
+        # hash; repo-scoped WIF provider provisioned via `fullsend inference
+        # provision fullsend-ai/scribe --project it-gcp-konflux-prod-fullsend`. ---
+        - name: fullsend-ai/scribe
+          config:
+            inference:
+              project: it-gcp-konflux-prod-fullsend
+              wif_provider: projects/155031062349/locations/global/workloadIdentityPools/fullsend-inference/providers/gh-fullsend-ai-scribe
+            agents:
+                - source: https://raw.githubusercontent.com/fullsend-ai/agents/9d1528609df12251b27b96b92d2302f6eb9c27e5/harness/scribe.yaml#sha256=0ae484f63ffcc12cbcfa9da1c968cbac25473ca9269387459f372e422759b01d
+            # Scribe writes only to its own repository and fullsend-ai/fullsend,
+            # as its hand-written config did before the move here.
+            tracker:
+                github:
+                    allowed_targets:
+                        repos:
+                            - fullsend-ai/scribe
+                            - fullsend-ai/fullsend
