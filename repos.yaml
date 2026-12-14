@@ -40,18 +40,18 @@ defaults:
               model: sonnet
             - name: prioritize
               runtime: pi
-              model: google-vertex/gemini-3.8-flash
+              model: google-vertex/gemini-4-hydrogen
             - name: review
               runtime: pi
               model: sonnet
               subagents:
                 challenger: opus
                 correctness: gateway/gpt-6.1-sol
-                docs-currency: google-vertex/gemini-3.8-flash
-                intent-coherence: google-vertex/gemini-3.8-flash
-                risk-assessment: google-vertex/gemini-3.8-flash
+                docs-currency: google-vertex/gemini-4-hydrogen
+                intent-coherence: google-vertex/gemini-4-hydrogen
+                risk-assessment: google-vertex/gemini-4-hydrogen
                 security: gateway/gpt-6.1-sol
-                style-conventions: google-vertex/gemini-3.8-flash
+                style-conventions: google-vertex/gemini-4-hydrogen
             # Retro stays installed but disabled while duplicate findings are
             # reduced (fullsend-ai/agents#198, fullsend-ai/fullsend#7805).
             - name: retro
