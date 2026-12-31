@@ -163,6 +163,7 @@ github:
                 - source: strat-single/strat-single.yaml
                 - source: strat-batch/strat-batch.yaml
                 - source: strat-resume/strat-resume.yaml
+                - source: strat-creator-eval/strat-creator-eval.yaml
         - name: fullsend-ai/assess-rfe
         - name: fullsend-ai/agent-eval-harness
         - name: fullsend-ai/rfe-creator
