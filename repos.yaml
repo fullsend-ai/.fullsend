@@ -205,6 +205,13 @@ github:
                   model: sonnet
                 - source: harness/judge-review-correctly-approved.yaml
                 - source: harness/judge-triage-correctly-sent-to-code.yaml
+            # Agents here file issues only in this repository. The fleet default
+            # allows every fullsend-ai repository (defaults.config above).
+            tracker:
+                github:
+                    allowed_targets:
+                        repos:
+                            - fullsend-ai/mlflow-assessments
         # --- github-emulator: GitHub API emulator for fullsend behaviour tests,
         # transferred from jctanner/github-emulator 2026-11-15. Fleet defaults;
         # repo-scoped WIF provider provisioned via `fullsend inference provision
